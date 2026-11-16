@@ -1,9 +1,9 @@
 # Clipboard, mouse, keyboard and microphone controls
 
-From v0.1.0-alpha.18, TideDesk speaks protocol v7 and still connects to v6 releases
-(v0.1.0-alpha.16 and v0.1.0-alpha.17), at v6. Update both computers together until that has
-been tried on two computers. Builds with v1 to v5 cannot connect; v0.1.0-alpha.16 and later
-say which computer to update.
+From v0.1.0-alpha.19, TideDesk speaks protocol v8 and still connects to v0.1.0-alpha.18 at
+v7, and to v0.1.0-alpha.17 and v0.1.0-alpha.16 at v6. Monitor switching needs v8 on both
+computers; an older computer continues with one monitor. Builds that only speak v5 or
+earlier cannot connect; v0.1.0-alpha.16 and later say which computer to update.
 
 ## Viewer settings
 
@@ -41,6 +41,7 @@ shown with the reason and saved once it is valid.
 | Host keyboard control | On | Ctrl+Alt+K |
 | All input (mouse and keyboard) | | Ctrl+Alt+I |
 | Microphone to the host | Off | Ctrl+Alt+V |
+| Next host monitor (from v0.1.0-alpha.19) | | Ctrl+Alt+D |
 | Open Viewer Settings | | Ctrl+Alt+S |
 
 All input turns mouse and keyboard off together while either is on, and both on
@@ -48,6 +49,21 @@ when both are off: one press to only watch, one press to take over again. With t
 keyboard off, keys pressed in the remote window stay on this computer; the
 shortcuts in this table still work. Settings files from before these shortcuts keep
 the ones they chose; Keyboard, All input and Microphone take the first free keys.
+
+From v0.1.0-alpha.19, Windows and Linux X11 hosts let the viewer switch monitors during
+a session. The desktop session's Monitor menu lists the host's monitors, their sizes
+and the main monitor. Select one, or press Ctrl+Alt+D for the next (changeable in Viewer
+Settings). On Android, choose Monitor in the session menu (☰). A Wayland host cannot
+switch: its desktop grants one screen stream. It says "Monitor switching is not
+available on this host."
+
+The host's choice of default screen stays in place for the next session. In Host Settings,
+Viewers may switch monitors allows trusted viewers only (the default), all viewers, or
+nobody. When a shared monitor disappears, a viewer allowed to switch is moved to the main
+one and told. Otherwise the host does not show another monitor. If that permission is
+taken away while another monitor is shown, the session ends. Monitor switching needs
+protocol v8 on both sides; older peers continue with one screen. If Windows cannot verify
+a monitor after its capture is interrupted, reconnect to share it again.
 
 Each shortcut can use Ctrl and/or Alt, optional Shift, and a letter or F1-F12.
 The shortcuts must differ; with Settings on another one, Ctrl+Alt+S reaches the host. Shortcuts only act
@@ -57,6 +73,32 @@ When nothing has come from the host for three seconds, the title says
 "No answer from the host for 3 s" and counts on; the picture is the last one
 received. The session goes on if the host answers again, as after a network that
 failed for a moment, and ends after about 20 seconds if it does not.
+
+### Sharper enlargement
+
+From v0.1.0-alpha.19, Viewer Settings has Sharper enlargement, off by default, with a
+strength from 0 to 100 % (50 % unless changed). When it is on and a session's picture is
+shown larger than the host's screen by an uneven amount, such as 1080p in a 1440p window,
+edges and text are drawn crisper. A picture shown at its own size, exactly twice or three
+times as large, or smaller, is drawn as before. The tabs, menus and the host's pointer
+drawn over the picture are never sharpened. It works only when the graphics card draws
+the sessions, which is not turned on in this release; until then the setting is saved but
+has no effect, and Viewer Settings says so beside it. Sharpening can make edges clearer;
+it cannot bring back detail the host did not send.
+
+### Picture size
+
+From v0.1.0-alpha.19, Viewer Settings has Picture size: the host's full size (the
+default), no larger than this window, or half size. A smaller picture uses less of the
+connection, but small text can be harder to read. The host shrinks the picture before
+sending it and keeps its own screen as it is; the shape of its screen is kept, and the
+picture is never made smaller than 360 pixels on its shorter side. The viewer shows the
+smaller picture at the size the full one would have, and clicks land where they would on
+the full picture. With "no larger than this window" the picture follows the window once
+its size has stayed the same for a moment, and a switch to another monitor keeps the
+choice. When the host has a bitrate set in its settings, that stays; otherwise a smaller
+picture is also sent at a lower bitrate. A host on an earlier version always sends its full
+size, and so does a Linux host on a Wayland desktop with display scaling.
 
 ## Host permissions
 
@@ -82,6 +124,7 @@ while the session window is in front: a copy made in another window goes when yo
 return, the last one only. Text a password manager marks as private is never
 shared, at either end: on Windows, the marks Windows' own clipboard history obeys;
 on Linux, the password-manager hint that KDE's clipboard history obeys.
+A mark that cannot be read counts as private.
 
 Turning mouse control off stops movement, clicks and scrolling. Keyboard control
 is independent: off, the host drops every key the viewer sends. Held remote mouse

@@ -1,4 +1,36 @@
-# Game Boost
+# Usage profiles and Game Boost
+
+From v0.1.0-alpha.19, **Profile** in Viewer Settings sets picture quality and
+frame rate together. The choice is saved for this viewer and applies to open
+desktop sessions without reconnecting. On Android, choose it in Settings before
+connecting; the saved **Smoother video** setting becomes **Gaming**.
+
+| Profile | What changes |
+|---|---|
+| Office (default) | Keeps the picture clear for everyday work. |
+| Gaming | Smoother motion, up to 60 frames a second if the computer you connect to allows it; uses more data. |
+| Slow connection | Sends less data; the picture is less sharp. |
+| Battery saver | Saves power on the computer you connect to. |
+
+The host sets the frame rate and bandwidth limits. Office, Slow connection and
+Battery saver use up to 30 frames a second; Gaming uses up to 60, only if the host
+allows it. A changed host bitrate is used as chosen; with the default, quality
+follows the screen's size within the host's limit. Slow connection halves that
+target. Every profile stays within those limits when switching monitors or when
+the screen size changes. Host Settings can reset quality and frame rate to their
+automatic defaults. Choosing a
+different profile restores its own target; choosing Slow connection twice does
+not halve it twice. Battery saver saves work on the host; it does not change the
+viewer's decoder. It tries the host's graphics card encoder; if one is unavailable
+or fails, video continues with the usual encoder and the viewer is told. A Linux
+host currently has software encoding only, so it continues with that encoder.
+
+Profiles need protocol v8 on both computers. With an older host, Gaming requests
+Game Boost and the other profiles turn it off; bitrate, encoder choice and the
+desktop frame rate stay as that host sets them. Battery saver cannot guarantee
+graphics-card-only encoding with an older host.
+
+## Game Boost
 
 Introduced in **v0.1.0-alpha.3 as an experimental feature**, off by default.
 This is not a stable release or a claim of gaming-ready latency.
@@ -7,26 +39,31 @@ Update **both** computers together (see [protocol versions](interaction-controls
 ## Use
 
 Open Viewer Settings from the launcher or with its shortcut (**Ctrl+Alt+S** unless changed) while connected.
-The **Game Boost** button saves and applies the mode immediately to open sessions.
+From v0.1.0-alpha.19, choose **Gaming** under **Profile** to apply Game Boost.
+Earlier viewers have a **Game Boost** button.
 **Ctrl+Alt+G** toggles it while the remote window is focused; its shortcut can be
 changed in Settings. An older custom binding using that shortcut is preserved,
 with Boost assigned another available binding.
 
 Boost is off by default. Its saved value is reused on the next connection.
 The window title says "applying" until the host acknowledges a frame produced
-with the requested profile. Use the same button/shortcut to return to Desktop.
+with the requested profile. From v0.1.0-alpha.19, the shortcut switches between
+Gaming and the previous profile; before that, it returns to the host's desktop settings.
 Settings are shared by viewer sessions on this Windows account.
 
 ## Implemented behavior
 
-- Host encoding targets 60 FPS. The graphics card's encoder and Windows' own
+- Host encoding targets up to 60 FPS within the host's frame rate setting. Gaming
+  uses the usual encoder choice: the graphics card where available, then Windows'
+  software encoder, then OpenH264. Gaming limits the card's queue to one picture.
+  The graphics card's encoder and Windows' own
   keep their single low-latency setup; where OpenH264 is used instead, it
   switches to its real-time camera/video preset, low complexity, four encoding
-  threads and frame skipping for bitrate control. Desktop mode restores the
+  threads and frame skipping for bitrate control. Before usage profiles, desktop mode restores the
   connection's original FPS (and OpenH264's screen-content preset with two
   encoding threads). Rapid changes are coalesced with a 250 ms minimum
   between encoder reconfigurations.
-- A graphics card's encoder that works on two pictures at once gets the next
+- Outside Gaming, a graphics card's encoder that works on two pictures at once gets the next
   one while it encodes the last, so the time it takes over each, 15 to 30 ms at
   desktop sizes, does not hold the frame rate below 60. Whether it does shows in
   how long its pictures take: one that takes them in turn would only keep the
@@ -34,7 +71,7 @@ Settings are shared by viewer sessions on this Windows account.
   log says which it is. Frames leave in the order their pictures were taken.
 - A new encoder starts each profile change with a keyframe and codec headers.
   No display mode switch, fixed resolution, scaling change or reconnection is used.
-  The original host bitrate setting is preserved; Boost does not raise bandwidth
+  The host's bitrate ceiling is preserved; Boost does not raise bandwidth
   automatically. A low bitrate can reduce motion quality.
 - The viewer keeps at most one pending encoded frame in Boost after draining any
   existing desktop backlog (plus a frame being decoded and network buffers).
@@ -56,9 +93,9 @@ work and throughput; it does not measure input-to-display latency.
 
 ## Limitations
 
-This is a software-streaming Boost preset with keyboard and **desktop/absolute**
+This Boost preset uses keyboard and **desktop/absolute**
 mouse input, not a complete replacement for a dedicated game streamer. Relative
-mouse capture for FPS game cameras, GPU encoding/decoding, automatic congestion
+mouse capture for FPS game cameras, GPU decoding, automatic congestion
 adaptation and in-window latency statistics still need implementation.
 No controller or USB passthrough is included.
 
@@ -77,9 +114,9 @@ switching profiles live without resizing.
 Before releasing, test on **two Windows computers**:
 
 1. Connect both new builds, including with clipboard and host mouse permission off.
-   Toggle Boost with the button and shortcut; permissions must remain unchanged.
+   Choose Gaming and use its shortcut; permissions must remain unchanged.
 2. Toggle during a moving scene and on a static desktop. The title must acknowledge
-   60 FPS target, then the original desktop FPS when disabled. Check resolution
+   the host's frame rate up to 60 FPS, then the previous profile's target when disabled. Check resolution
    and remembered viewer window placement are unchanged.
 3. Hold W or a mouse button, toggle mode or move focus away, and verify no stuck
    input. Move the physical host mouse and verify the no-snap handoff still works.
@@ -90,6 +127,7 @@ Before releasing, test on **two Windows computers**:
    Check audio recovery and motion quality. Compare actual input-to-display
    latency externally before publishing performance claims.
 6. Disable Boost, reconnect, and restart the viewer: saved state and desktop
-   restoration must work. Older builds must fail with a clear protocol mismatch.
+   restoration must work. Older supported hosts must receive only Game Boost
+   on or off and continue with their own other settings.
 
 Two-computer visual/gameplay and end-to-end latency validation is still pending.
