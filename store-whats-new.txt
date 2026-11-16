@@ -1,9 +1,11 @@
-Coming in the next update: on computers managed by an organisation, a 14-day trial, then 8 hours a month without a licence. Personal use stays free. For work: TideDesk Solo, tidedesk.app/pricing
+Computers managed by an organisation: a 14-day trial, then 8 hours a month without a licence. Personal use stays free and unlimited. For work: TideDesk Solo, tidedesk.app/pricing
 
-Files: Windows warns before a received program runs, folders of small files go faster, and new size limits keep a disk from filling up.
+Several sessions at once, as tabs, and each one can go into a window of its own. Switch between the host's monitors during a session.
 
-The clipboard is shared with a computer only after you agree, and a password manager's copy is never sent.
+You are asked before a received file is saved. An access code alone no longer shares the clipboard; a saved password or a trusted viewer does.
 
-Steadier connections and sessions, and the Android viewer can leave for another app and come back.
+Safer access codes and saved passwords: set your saved password again once after updating.
 
-This release speaks a newer protocol and still connects to the two releases before it; update both computers together.
+New in Viewer Settings: Profile (Office, Gaming, Slow connection, Battery saver) and Picture size.
+
+This release speaks a newer protocol and still connects to the three releases before it; update both computers together.
