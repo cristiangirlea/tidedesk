@@ -76,7 +76,7 @@ Linux: tidedesk_@VERSION@_amd64.deb for Debian 12 and Ubuntu 22.04 or later (`su
 - **A rotated monitor is shown the right way up**, and the pointer lands where the viewer sees it. Windows hosts. (#550)
 - **The pointer follows a resolution or rotation change** made during a session. Windows hosts and Linux hosts on X11. (#558)
 - **Linux host: no sound lost under load.** (#393)
-- **Linux host on Wayland:** moving the mouse at the host takes the pointer back and the viewer shows its amber arrow, as on Windows; and with monitors at different scales the viewer's wheel is no longer refused now and then. (#592, #610)
+- **Linux host on Wayland:** where the desktop reports the pointer's position, moving the mouse at the host takes the pointer back and the viewer shows its amber arrow, as on Windows; and with monitors at different scales the viewer's wheel is no longer refused now and then. (#592, #610)
 
 ### Linux viewer
 
