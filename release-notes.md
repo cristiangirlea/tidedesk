@@ -319,7 +319,7 @@ Linux: tidedesk_@VERSION@_amd64.deb for Debian 12 and Ubuntu 22.04 or later (`su
 
 ## Known issues
 
-- On a Windows viewer connected to an Ubuntu Wayland host, cursor indicators can trail one another during movement.
+- On a Windows viewer connected to an Ubuntu Wayland host, the session window can show multiple cursor indicators trailing one another during movement. The Ubuntu display itself shows a single cursor.
 
 - Automation tools that mark every key as an extended one (Python's `uiautomation`) send some letters with Ctrl or Alt as media keys: Ctrl+Alt+C turns the host's volume down. (#66)
 - A password or a trust needs the host on v0.1.0-alpha.10 or later; a code works with every host from v0.1.0-alpha.3 on.
