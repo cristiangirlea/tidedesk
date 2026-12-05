@@ -69,8 +69,13 @@ To show the host's internet address, TideDesk Host asks public STUN servers (by
 default `stun.l.google.com` and `stun.cloudflare.com`) which address and port its
 router uses, about every 25 seconds while it runs. Each request is 20 bytes with no
 content; the server learns the computer's public IP address and port, as any server it
-contacts would. Turn this off, or name other servers, under Settings, Internet (or
-with `discover_public_address = false` or `stun_servers` in `host.toml`).
+contacts would. Turn this displayed-address lookup off, or name other servers, under
+Settings, Internet (or with `discover_public_address = false` or `stun_servers` in `host.toml`).
+
+From v0.1.0-alpha.19, while registration with the connection service is on, the host
+also asks STUN over IPv6, even if looking up the displayed internet address is off.
+Those STUN servers see its public IPv6 address and port. Turning registration off
+stops these IPv6 requests.
 
 When connecting over the internet, TideDesk Viewer asks the same STUN servers once for
 its own address (`--stun` chooses others). The small punch packets that open the path
@@ -90,6 +95,12 @@ service can be named with `rendezvous_server` there. A viewer connecting by devi
 asks the same service (or the one named in `viewer.toml`) for that ID, which tells the service the
 viewer's public address and which ID it asked for; a viewer that never connects by ID
 never contacts it. Using the service is subject to the [terms of use](terms-of-use.md).
+
+From v0.1.0-alpha.19, with registration on, the service also stores the host's public
+IPv6 address and port. This is the address the system uses for outgoing connections:
+a temporary address on Windows; on Linux it depends on the system's privacy-address setting.
+From v0.1.0-alpha.19, a desktop viewer connecting by device ID asks the service over IPv4 and IPv6 where
+available, so the service learns both of the viewer's public addresses and ports.
 
 A viewer connecting by device ID also broadcasts a 24-byte query for that ID on its
 local network (UDP port 47800), so other computers on that network can see which ID
@@ -118,6 +129,8 @@ data only to ask before a session there. Connecting by device ID, it asks TideDe
 connection service for that ID, which tells the service the phone's public IP address and
 port and which ID it asked for; it then sends a few small packets with no content to the
 address the service gave, and the session runs directly between the phone and the computer.
+From v0.1.0-alpha.19, a phone connecting by device ID asks the service over IPv4 and
+IPv6 where available, so the service learns both of the phone's public addresses and ports.
 Connecting by address, it contacts that address only. It sends no STUN request and no query
 on the local network. The computer sees the phone's name: the one chosen in the app's
 Settings, or else the phone's own device name, and, from v0.1.0-alpha.18, the phone's own

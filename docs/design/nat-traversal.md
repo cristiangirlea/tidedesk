@@ -15,7 +15,8 @@ described under Phase B.
 - Security does not change: QUIC with TLS 1.3, the access-code proof bound to the TLS
   session, throttling of wrong codes and host fingerprint pinning work exactly as on a
   local network. `PROTOCOL_VERSION` stays 3.
-- Not goals: IPv6 internet paths (IPv4 only for now), traversing symmetric NATs.
+- From v0.1.0-alpha.19, internet connections use IPv6 or IPv4. A direct path needs
+  IPv6 on both computers or IPv4 on both. Sessions are never relayed.
 
 ## One socket for everything
 
@@ -161,11 +162,18 @@ inbound rule.
   or port forwarding. It never relays.
 - Two computers behind the **same router** should use the local address: many routers
   cannot loop traffic back to their own public address.
-- IPv4 only.
+- From v0.1.0-alpha.19, IPv6 and IPv4 are supported. Both computers need a working
+  connection in the same family; a computer with only IPv6 cannot connect directly
+  to one with only IPv4. Sessions are never relayed.
 - Someone must be at the host window to press Open (a `--headless` host cannot open
   a path yet), and both sides must act within two minutes of each other.
 
 ## Phase B: connecting by device ID (experimental)
+
+From v0.1.0-alpha.19, desktop and Android viewers look up and connect to a device ID
+over IPv6 and IPv4 at the same time. The first connection whose certificate matches
+the device ID is kept, and the other attempt stops. A host not registered in one
+family can still be reached in the other. A typed IPv6 address uses an IPv6 socket.
 
 A small UDP service remembers each registered host's public address under a stable
 **device ID**: the first 64 bits of the SHA-256 of the host's certificate, shown as
@@ -198,6 +206,12 @@ service run in the service's own CI against it.
   above a viewer's only for a sealed introduction. A service from before ignores the
   new registration, and the host registers the earlier way, taking plain replies, a
   round later; with a service that sealed before, a few rounds later.
+  From the release that pins a service key, the service's half is also signed with
+  its long-term key, for TideDesk's own service only; other services use unsigned
+  key shares. A host that asks for this refuses unsigned or wrongly signed
+  answers. It tries the unsigned form only after silence, never after accepting a
+  signed answer. Without a pinned key, the unsigned form does not stand against
+  someone who reads the host's traffic and answers first.
 - **Identity.** The viewer refuses a host whose certificate does not hash to the ID
   it asked for, so neither the service nor anyone else can impersonate a host. There
   is no fingerprint question: the ID is the fingerprint's start. 64 bits keep forging
