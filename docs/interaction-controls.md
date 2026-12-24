@@ -1,6 +1,6 @@
 # Clipboard, mouse, keyboard and microphone controls
 
-From v0.1.0-alpha.19, TideDesk speaks protocol v8 and still connects to v0.1.0-alpha.18 at
+From v0.1.0-alpha.20, TideDesk speaks protocol v12 and still connects to v0.1.0-alpha.18 at
 v7, and to v0.1.0-alpha.17 and v0.1.0-alpha.16 at v6. Monitor switching needs v8 on both
 computers; an older computer continues with one monitor. Builds that only speak v5 or
 earlier cannot connect; v0.1.0-alpha.16 and later say which computer to update.
@@ -41,7 +41,7 @@ shown with the reason and saved once it is valid.
 | Host keyboard control | On | Ctrl+Alt+K |
 | All input (mouse and keyboard) | | Ctrl+Alt+I |
 | Microphone to the host | Off | Ctrl+Alt+V |
-| Next host monitor (from v0.1.0-alpha.19) | | Ctrl+Alt+D |
+| Next host monitor (from v0.1.0-alpha.20) | | Ctrl+Alt+D |
 | Open Viewer Settings | | Ctrl+Alt+S |
 
 All input turns mouse and keyboard off together while either is on, and both on
@@ -50,7 +50,7 @@ keyboard off, keys pressed in the remote window stay on this computer; the
 shortcuts in this table still work. Settings files from before these shortcuts keep
 the ones they chose; Keyboard, All input and Microphone take the first free keys.
 
-From v0.1.0-alpha.19, Windows and Linux X11 hosts let the viewer switch monitors during
+From v0.1.0-alpha.20, Windows and Linux X11 hosts let the viewer switch monitors during
 a session. The desktop session's Monitor menu lists the host's monitors, their sizes
 and the main monitor. Select one, or press Ctrl+Alt+D for the next (changeable in Viewer
 Settings). On Android, choose Monitor in the session menu (☰). A Wayland host cannot
@@ -76,7 +76,7 @@ failed for a moment, and ends after about 20 seconds if it does not.
 
 ### Sharper enlargement
 
-From v0.1.0-alpha.19, Viewer Settings has Sharper enlargement, off by default, with a
+From v0.1.0-alpha.20, Viewer Settings has Sharper enlargement, off by default, with a
 strength from 0 to 100 % (50 % unless changed). When it is on and a session's picture is
 shown larger than the host's screen by an uneven amount, such as 1080p in a 1440p window,
 edges and text are drawn crisper. A picture shown at its own size, exactly twice or three
@@ -88,7 +88,7 @@ it cannot bring back detail the host did not send.
 
 ### Picture size
 
-From v0.1.0-alpha.19, Viewer Settings has Picture size: the host's full size (the
+From v0.1.0-alpha.20, Viewer Settings has Picture size: the host's full size (the
 default), no larger than this window, or half size. A smaller picture uses less of the
 connection, but small text can be harder to read. The host shrinks the picture before
 sending it and keeps its own screen as it is; the shape of its screen is kept, and the
@@ -139,13 +139,13 @@ screen, the person at the host moves it aside. Only the viewer's input is kept o
 person at the host, and the tools they use there, such as the on-screen keyboard, work
 in TideDesk as before.
 
-Linux is built but not in a release yet (see the [roadmap](ROADMAP.md)). A Linux host on
-a Wayland desktop cannot tell which window the viewer's input reaches:
+A Linux host on a Wayland desktop cannot tell which window the viewer's input reaches:
 such a desktop does not say. There the host's TideDesk window is locked while the viewer
 has mouse or keyboard control, a line in it says why, and only Disconnect works in it
-until the control ends. The host's pointer is drawn into the picture rather than marked
-with the amber arrow, and the host's own mouse movements do not take the pointer back
-from the viewer.
+until the control ends. Where the desktop reports the pointer's position, moving the
+host's own mouse takes the pointer back and the viewer shows the amber arrow, as on
+Windows. Elsewhere the host's pointer is drawn into the picture and its own mouse does not
+take the pointer back.
 
 ## Microphone
 

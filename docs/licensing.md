@@ -8,7 +8,7 @@ license, and TideDesk's source code is not public.
 
 - Individuals may install and run TideDesk for personal, non-commercial purposes,
   including unpaid help to family and friends.
-- From v0.1.0-alpha.19, on a computer managed by an organization (joined to a domain or
+- From v0.1.0-alpha.20, on a computer managed by an organization (joined to a domain or
   enrolled in device management), TideDesk may also be used for business for 14 days, then for up to 8
   hours of sessions a month, as the app counts them for that computer.
 - Other business use, including internal organizational IT support and services to

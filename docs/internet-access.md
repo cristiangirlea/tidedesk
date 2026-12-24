@@ -21,7 +21,7 @@ need v0.1.0-alpha.5 or later.
 4. The viewer connects. On the first connection, check that the fingerprint matches
    the one in the host window.
 
-From v0.1.0-alpha.19, a viewer connects to a host it has not checked only when the
+From v0.1.0-alpha.20, a viewer connects to a host it has not checked only when the
 host proves it knows the access code, even when that host trusts the viewer. A host
 counts as checked when you gave its fingerprint with `--fingerprint`, said yes to
 the fingerprint question, connected to it before, or reached it by device ID.
@@ -44,7 +44,7 @@ public IP address and port and a 20-byte request, nothing else. The session itse
 passes through them. The host can turn this off or choose other servers under
 Settings, Internet.
 
-From v0.1.0-alpha.19, while registration with the connection service is on, the host
+From v0.1.0-alpha.20, while registration with the connection service is on, the host
 also asks STUN over IPv6, even if looking up the displayed internet address is off.
 Those STUN servers see its public IPv6 address and port. This is the address the
 system uses for outgoing connections: a temporary address on Windows; on Linux,
@@ -61,7 +61,7 @@ A computer with no IPv4 at all listens on IPv6 as its main socket.
 - **Same network:** if both computers have the same internet address, connect to one
   of the host's local addresses (shown in its window) without ticking the box, or
   connect by device ID (below), which tries the host's local addresses itself.
-- From v0.1.0-alpha.19, public IPv6 addresses work too while registration with the
+- From v0.1.0-alpha.20, public IPv6 addresses work too while registration with the
   connection service is on.
   Someone must be at the host window to press Open: a host started with
   `--headless` cannot open a path yet. A way to connect by a device ID without that
@@ -93,7 +93,7 @@ network the ID works even without the service or the internet (see below).
    made to match it.
 
 From a terminal: `tidedesk view TD-1A2B-3C4D-5E6F-7A8B --code …`. The same limits
-apply over IPv4: not between two symmetric NATs. From v0.1.0-alpha.19, the host also
+apply over IPv4: not between two symmetric NATs. From v0.1.0-alpha.20, the host also
 registers over IPv6 when it has a public IPv6 address and registration is on.
 IPv6 still needs the network's firewall to allow the connection.
 
@@ -114,7 +114,7 @@ router's UDP port 5351), or UPnP, which most home routers speak:
   port open for good, so a router that says it only does that opens nothing, while one that
   ignores the time it was given keeps the port until TideDesk next closes it;
 - where the router agrees, viewers whose own network defeats hole punching still get in;
-- it is on unless you turn it off; from v0.1.0-alpha.19, Settings, Network says so in plain
+- it is on unless you turn it off; from v0.1.0-alpha.20, Settings, Network says so in plain
   words, with whether the router opened the port.
 
 Like port forwarding, this exposes the host directly to the internet (see section 4). Untick
@@ -128,7 +128,7 @@ contacts the service when it connects by ID.
 
 What a service sees while a host is registered: the host's device ID and the public
 address and port it registered from, and which public address looked up which ID.
-From v0.1.0-alpha.19, with registration on, the service also stores the host's public
+From v0.1.0-alpha.20, with registration on, the service also stores the host's public
 IPv6 address and port. This is the address the system uses for outgoing connections:
 a temporary address on Windows; on Linux it depends on the system's privacy-address setting.
 It also holds the host's local addresses, sealed with the access code so that it

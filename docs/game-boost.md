@@ -1,6 +1,6 @@
 # Usage profiles and Game Boost
 
-From v0.1.0-alpha.19, **Profile** in Viewer Settings sets picture quality and
+From v0.1.0-alpha.20, **Profile** in Viewer Settings sets picture quality and
 frame rate together. The choice is saved for this viewer and applies to open
 desktop sessions without reconnecting. On Android, choose it in Settings before
 connecting; the saved **Smoother video** setting becomes **Gaming**.
@@ -39,7 +39,7 @@ Update **both** computers together (see [protocol versions](interaction-controls
 ## Use
 
 Open Viewer Settings from the launcher or with its shortcut (**Ctrl+Alt+S** unless changed) while connected.
-From v0.1.0-alpha.19, choose **Gaming** under **Profile** to apply Game Boost.
+From v0.1.0-alpha.20, choose **Gaming** under **Profile** to apply Game Boost.
 Earlier viewers have a **Game Boost** button.
 **Ctrl+Alt+G** toggles it while the remote window is focused; its shortcut can be
 changed in Settings. An older custom binding using that shortcut is preserved,
@@ -47,7 +47,7 @@ with Boost assigned another available binding.
 
 Boost is off by default. Its saved value is reused on the next connection.
 The window title says "applying" until the host acknowledges a frame produced
-with the requested profile. From v0.1.0-alpha.19, the shortcut switches between
+with the requested profile. From v0.1.0-alpha.20, the shortcut switches between
 Gaming and the previous profile; before that, it returns to the host's desktop settings.
 Settings are shared by viewer sessions on this Windows account.
 

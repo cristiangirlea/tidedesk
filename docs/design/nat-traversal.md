@@ -15,7 +15,7 @@ described under Phase B.
 - Security does not change: QUIC with TLS 1.3, the access-code proof bound to the TLS
   session, throttling of wrong codes and host fingerprint pinning work exactly as on a
   local network. `PROTOCOL_VERSION` stays 3.
-- From v0.1.0-alpha.19, internet connections use IPv6 or IPv4. A direct path needs
+- From v0.1.0-alpha.20, internet connections use IPv6 or IPv4. A direct path needs
   IPv6 on both computers or IPv4 on both. Sessions are never relayed.
 
 ## One socket for everything
@@ -162,7 +162,7 @@ inbound rule.
   or port forwarding. It never relays.
 - Two computers behind the **same router** should use the local address: many routers
   cannot loop traffic back to their own public address.
-- From v0.1.0-alpha.19, IPv6 and IPv4 are supported. Both computers need a working
+- From v0.1.0-alpha.20, IPv6 and IPv4 are supported. Both computers need a working
   connection in the same family; a computer with only IPv6 cannot connect directly
   to one with only IPv4. Sessions are never relayed.
 - Someone must be at the host window to press Open (a `--headless` host cannot open
@@ -170,7 +170,7 @@ inbound rule.
 
 ## Phase B: connecting by device ID (experimental)
 
-From v0.1.0-alpha.19, desktop and Android viewers look up and connect to a device ID
+From v0.1.0-alpha.20, desktop and Android viewers look up and connect to a device ID
 over IPv6 and IPv4 at the same time. The first connection whose certificate matches
 the device ID is kept, and the other attempt stops. A host not registered in one
 family can still be reached in the other. A typed IPv6 address uses an IPv6 socket.

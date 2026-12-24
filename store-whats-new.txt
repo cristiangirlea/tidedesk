@@ -1,11 +1,13 @@
-Computers managed by an organisation: a 14-day trial, then 8 hours a month without a licence. Personal use stays free and unlimited. For work: TideDesk Solo, tidedesk.app/pricing
+Lost connections come back by themselves: the picture waits, dimmed, and the desktop viewer tries for up to five minutes. Files, folders and pastes on their way go on where they stopped.
 
-Several sessions at once, as tabs, and each one can go into a window of its own. Switch between the host's monitors during a session.
+Files: a transfer bar with Pause and Resume, every file checked as it arrives, and large transfers make way for the screen. Copy files on one computer and paste them on the other, off until you turn it on.
 
-You are asked before a received file is saved. An access code alone no longer shares the clipboard; a saved password or a trusted viewer does.
+Several sessions as tabs, each one in a window of its own if you like. Switch between the host's monitors during a session. Profiles and picture size in Viewer Settings.
 
-Safer access codes and saved passwords: set your saved password again once after updating.
+Safer: you are asked before a received file is saved, and an access code alone no longer shares the clipboard. If you update from a version before 1.0.19, set your saved password again.
 
-New in Viewer Settings: Profile (Office, Gaming, Slow connection, Battery saver) and Picture size.
+This version offers its next updates in the window and the tray, and installs one only when you say so.
 
-This release speaks a newer protocol and still connects to the three releases before it; update both computers together.
+Computers managed by an organisation: a 14-day trial, then 8 hours a month without a licence. Personal use stays free and unlimited.
+
+Update both computers together.
