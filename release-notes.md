@@ -85,6 +85,7 @@ Everything new since v0.1.0-alpha.18, the last release with downloads for Window
 ### Security
 
 - **The QUIC library updated.** TideDesk now uses quinn-proto 0.11.19 and quinn-udp 0.5.16, which fix RUSTSEC-2026-0523, RUSTSEC-2026-0524 (a prepared packet could stop a viewer or make it ask for a great deal of memory) and RUSTSEC-2026-0538. (#656)
+- **Linux: the D-Bus library updated.** TideDesk now uses zbus 5.19.3 and zvariant 5.15.2, which fix RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741 (another program on the same computer could cut TideDesk off from the desktop or make it use a great deal of memory) and RUSTSEC-2026-0752. (#895)
 - **The Linux tray ends sharing as the window does.** **Disconnect**, **Quit** and **Accept new connections** there now also end the access code a viewer used, so it cannot come straight back. (#735)
 
 ### Picture and sound
