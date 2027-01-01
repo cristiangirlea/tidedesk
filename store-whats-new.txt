@@ -1,9 +1,13 @@
-Coming in the next update: on computers managed by an organisation, a 14-day trial, then 8 hours a month without a licence. Personal use stays free. For work: TideDesk Solo, tidedesk.app/pricing
+Lost connections come back by themselves: the picture waits, dimmed, and the desktop viewer tries for up to five minutes. Files, folders and pastes on their way go on where they stopped.
 
-Files: Windows warns before a received program runs, folders of small files go faster, and new size limits keep a disk from filling up.
+Files: a transfer bar with Pause and Resume, every file checked as it arrives, and large transfers make way for the screen. Copy files on one computer and paste them on the other, off until you turn it on.
 
-The clipboard is shared with a computer only after you agree, and a password manager's copy is never sent.
+Several sessions as tabs, each one in a window of its own if you like. Switch between the host's monitors during a session. Profiles and picture size in Viewer Settings.
 
-Steadier connections and sessions, and the Android viewer can leave for another app and come back.
+Safer: you are asked before a received file is saved, and an access code alone no longer shares the clipboard. If you update from a version before 1.0.19, set your saved password again.
 
-This release speaks a newer protocol and still connects to the two releases before it; update both computers together.
+This version offers its next updates in the window and the tray, and installs one only when you say so.
+
+Computers managed by an organisation: a 14-day trial, then 8 hours a month without a licence. Personal use stays free and unlimited.
+
+Update both computers together.

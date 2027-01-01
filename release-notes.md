@@ -2,24 +2,137 @@ TideDesk @VERSION@: remote desktop for Windows x64 and Linux x86-64, free for pe
 
 License: TideDesk Freeware License 1.1 (see LICENSE in the ZIP). Business use requires separate written permission, except on a computer managed by an organization, where the license allows it for 14 days, then 8 hours of sessions a month: a TideDesk Solo subscription from https://tidedesk.app/pricing/ is that permission (the TideDesk Commercial License 1.0 at https://tidedesk.app/terms/), or an Enterprise agreement. Releases supplied under earlier licenses stay under them, and previously published AGPL releases retain their original permissions.
 
-Download @ZIP@ and extract it. Run tidedesk.exe on both computers.
+Download @ZIP@ and extract it, or run tidedesk-@VERSION@-windows-x64-setup.exe, which installs TideDesk for you only, with no administrator prompt. Run TideDesk on both computers.
 
 Linux: tidedesk_@VERSION@_amd64.deb for Debian 12 and Ubuntu 22.04 or later (`sudo apt install ./tidedesk_@VERSION@_amd64.deb`), or tidedesk-@VERSION@-linux-x86_64.tar.gz for any 64-bit PC with glibc 2.35 or newer: extract it and run `./install.sh` to install for one user, no administrator needed (`./install.sh --remove` takes it away again). Its README.txt says what the Linux build needs and does. The Linux files and their SHA-256 are added by the release run after the Windows ones, so they can arrive a few minutes later.
 
 @SIGNING@
 
-**Experimental alpha, not a stable release.** Game Boost is opt-in and off by default. Two-computer gameplay and end-to-end latency validation are still pending.
+**Experimental alpha, not a stable release.** Sessions have been run between two computers, Windows to Windows and with a Linux host, on one network and across the internet. Game Boost is opt-in and off by default and experimental; gameplay over two computers and the end-to-end delay have not been measured yet.
 
 ## New in this release
 
-### Coming next
+Everything new since v0.1.0-alpha.18, the last release with downloads for Windows and Linux. The Microsoft Store version 1.0.19 already had part of it.
 
-- **Company computers, from the next release.** From the next release, on a computer managed by an organisation (joined to an Active Directory domain or to Microsoft Entra ID, or enrolled in device management such as Intune), TideDesk works without a licence for a 14-day trial, then for 8 hours of sessions a month, counted once for the computer. Personal computers, including ones that only added a work account, are not affected. TideDesk reads this from Windows on the computer itself and sends nothing anywhere. For work without limits: TideDesk Solo, tidedesk.app/pricing.
-- This release counts nothing and limits nothing on its own computer. (#92)
+### After updating
+
+- **Set your saved password again.** The host no longer keeps anything that could be used to sign in with the saved password, so the one set before cannot be carried over. TideDesk removes it at the first start and says "Set your saved password again to use it with this version." Trusted viewers and the access code are not affected. (#519)
+- **Update the host too if you connect with an access code.** To a host on v0.1.0-alpha.18 or older that this viewer has not checked before (by an earlier connection, its device ID or its fingerprint), a viewer on this release does not prove the code the older way: it asks for TideDesk to be updated there. See **Protocol v12**. (#218)
+- **An access code alone no longer shares the clipboard, and files are asked about each time.** See **Protected settings**. (#210)
+
+### Protocol v12, and still connects to alpha.16, alpha.17 and alpha.18
+
+- **This release speaks protocol v12 and still connects back to v6.** Its range is v6 to v12, so it reaches v0.1.0-alpha.18 at v7, and v0.1.0-alpha.16 and v0.1.0-alpha.17 at v6, without the features added since. Monitor switching, pausing a hidden session, profiles, a smaller picture, coming back after a lost connection, checked files and pasted files need this release on both computers. A viewer on v0.1.0-alpha.18 has connected to a host with most of these changes; other pairs of releases have not been tried, so update both together, as before. Releases from v0.1.0-alpha.15 back use an older protocol and are still told which computer to update. (#548, #218, #597)
+
+### Licence
+
+- **Company computers.** On a computer managed by an organisation (joined to an Active Directory domain or to Microsoft Entra ID, or enrolled in device management such as Intune), TideDesk now works without a licence for a 14-day trial, then for 8 hours of sessions a month, counted once for the computer; after that, new sessions wait for the next month or a licence. The Share tab shows the days left, or the hours used and left this month; from 2 hours a small mark shows in the viewer's window (never on the shared screen), and a session is warned 10 minutes before it ends. Setting the clock back changes nothing. A TideDesk Solo licence on that computer lifts the limits. A home lab on its own domain can press **This computer is mine**. Personal computers, including ones that only added a work account, are not affected. TideDesk reads this from Windows on the computer itself and sends nothing anywhere. This has not been tried on a real managed computer yet. (#92, #547)
+- **The licence comes with the program.** The TideDesk Freeware License 1.1 is in the ZIP, the Store package and the Linux downloads as `LICENSE`, and TideDesk shows it. The terms of use have a new date: a TideDesk used before keeps working and shows a notice about them once, with **OK**. (#505)
+- **A licence stays on its computer.** A new device key and the licence's clock are kept on this computer only, sealed for the computer and the account, so a licence bound to one computer no longer follows a Windows profile that roams to others. A key made before keeps working. (#507)
+- **The licence field says what to paste**: the signed licence text, from its BEGIN line to its END line. (#495)
+
+### Protected settings
+
+- **What each way in allows.** The host now keeps, as a protected setting for each Windows user, what a viewer may do by the way it got in. With the access code: the screen, sound, mouse and keyboard, no clipboard, and files asked about each time. With the saved password, or as a trusted viewer: everything. Changing this shows Windows' administrator prompt, and needs TideDesk in a folder only administrators can change, such as Program Files; other copies, the setup program's included, keep these defaults. A change applies from the next session. (#210)
+- **View only.** One choice turns the mouse, keyboard, clipboard and files off for a session. (#210)
+- **Protected changes are written to the history**, each with what it changed. (#210)
+- **With the administrator prompt turned off**, protected changes are refused while a session is on: "End the session to change this". (#210)
+- **Trust and Remove say what happened, beside the viewer it is about.** A change confirmed against an old list is refused, so a window left open can no longer bring back a viewer another window removed. A removal applies at once even when it could not be saved. Not tried yet with a real administrator prompt. (#861)
+- **A settings folder that had to be repaired lets nobody in.** Every account on the computer whose settings were in it starts with no trusted viewers and no saved password, instead of going back to the settings of an earlier version. (#870)
+
+### Sessions
+
+- **Several sessions at once, as tabs.** The viewer's window has a tab for each computer, and "+" for the connect page. A tab's menu takes its session out into a window of its own and puts it back. Only a session you can see gets pictures: a hidden tab or a minimised window pauses its video and comes back with a fresh picture. Sound from sessions not on screen is off unless you turn on **Play sound from sessions not on screen** in Viewer Settings, or choose it for one tab. The microphone and the clipboard belong to the session in front; files and chat keep working while a session is hidden. **Not responding** shows for each tab, with **Disconnect**. Ctrl+F6 gives the tab bar the keyboard. Closing TideDesk's window hides it while sessions go on. Pausing needs this release on the host too; an older host's hidden session is only made silent. Taking a session out and putting it back, and telling a minimised window on each desktop, were checked by tests, not yet on screen with two computers. (#354)
+- **Switch the host's monitor during a session.** The viewer's **Monitor** menu, or Ctrl+Alt+D, shows another of the host's monitors without ending the session; the Android viewer has the choice in its session menu. The host's setting **Viewers may switch monitors** allows trusted viewers (as it comes), every viewer, or nobody. When the monitor being shown goes away, a viewer that is allowed moves to the main one. Windows hosts, and Linux hosts on X11; a Linux host on Wayland answers that it cannot. Needs this release on both computers. Tried on two virtual monitors, not yet on two real ones. (#548)
+- **A host whose screens are all off says so.** The viewer and the host's window show "This computer's screens are all off. Turn one on, or add a virtual display." Before, the session ended with a capture error. Windows hosts. (part of #268)
+- **A lost connection comes back by itself.** When a session drops, the desktop viewer keeps the last picture, dimmed, under "Connection lost. Reconnecting…" with the time left, and tries for up to five minutes; **Stop** ends the tries. Nothing you type or click reaches the host meanwhile. The host keeps the place for that viewer only. Disconnecting on either side never reconnects. Needs this release on both computers. (part of #710)
+- **The host keeps its screen on during a session**, and says so when it goes off or is locked anyway: the viewer, on Android too, shows one line until it is back. (#681, #683)
+- **The host's log says why no picture goes out** when that lasts, and which viewer holds a busy host. (#817, #768, #853)
+- **Linux host on GNOME: a monitor change ends the sharing cleanly.** When a monitor's size or scale changes, one is plugged in or out, or the lid closes, the viewer is told "the screen changed; reconnect to restart sharing", and the next session has the new size. Not tried on a real GNOME desktop yet. (#405)
+
+### Files
+
+- **The receiving side is asked before a file is saved.** A file or folder that arrives waits for **Save**, **Save all this session**, **Refuse** or **Refuse all**; nothing of it is written before. The question counts down from 60 seconds, then the file is refused as nobody answered. Trusted viewers are asked too, and a new connection asks again. For a viewer that came in with the access code, the host is asked about every file, whatever the settings say. Two new settings, both off: **Save files from the viewer without asking** on the host, which is a protected setting, and **Save files from the host without asking** in Viewer Settings. An older release on the other side shows the new reasons in English. (#214)
+- **A transfer bar, with Pause and Resume.** Both windows show what is moving, how much is left and how fast. Either side can pause all of a session's files and resume them. (part of #710)
+- **Files continue after a lost connection.** When the session comes back by itself, files, folders and pastes on their way go on where they stopped. A single file of 4 MiB or more is also kept for later when the session does not come back: sending the same file again sends only the rest. **Keep unfinished files for** in Settings says how long (24 hours as it comes, up to 30 days), shows how much they take and has **Remove now**. Ending the session yourself removes them on both computers. (part of #710)
+- **Every file is checked before it gets its name.** A file that arrived damaged is not saved and is sent once more by itself; if that fails too, its row says so. Received files keep the time they were last changed. A question about a file says when it is a program. (part of #710)
+- **Large transfers make way for the screen.** Files wait while the picture, the mouse or the keyboard has something to send, so a large file should no longer make the session lag. (part of #710)
+- **Folders and pastes of many small files go faster**: small files travel together. (part of #710)
+- **Copy files here, paste them there.** Copy files or folders in the file manager on one computer, then use **Paste files here** on the other: Ctrl+Alt+P or a tab's menu on the viewer, the tray menu on the host (on Linux it names the folder they go to). They are saved in Downloads/TideDesk and never replace a file. Off until you turn it on in the host's Settings and in Viewer Settings, and each computer is asked once. The names go to the other computer as soon as you copy, and the files can be taken while they are offered; a viewer that controls the host can take any file the host's user can open. On Linux where the desktop lets TideDesk see copies, which GNOME on Wayland does not. Not on Android. (part of #356)
+- **The size limit is shown before you send.** The host sees the viewer's largest file and what goes over it, and a folder that arrived in part says **Partially saved** on both computers.
+- **A folder renamed or moved while it arrives** still gets the rest of its files. (#741)
+- **A host without a window refuses at once** what it would have to ask about, with a reason, unless saving without asking is turned on there. (#767)
+
+### Clipboard
+
+- **Linux: password managers' copies stay on your computer on Wayland too.** On a Wayland desktop that offers it (KDE, wlroots), TideDesk reads a copy's "secret" mark there, and through X11 otherwise. A mark that cannot be read in time counts as private. Not tried with a real password manager on a real desktop yet. (#542)
+- **Only the session in front shares the clipboard**, with several sessions open. (#354)
+- **Two TideDesk programs no longer lose each other's answers** about sharing the clipboard or copied files. (#869)
+
+### Access
+
+- **The access code can no longer be guessed from what a viewer sends.** A computer that only pretends to be your host learns nothing it could try codes against. This needs this release on both computers: to an older host, a viewer proves the code the earlier way only when it has connected to that host before, reached it by its device ID or was given its fingerprint. (#218)
+- **A host this viewer has not checked must know the code.** The viewer refuses such a host unless it proves it knows the access code; with no code typed, it says "This host has not been checked yet: type the access code to connect". A trusted viewer that sends a wrong code is no longer let in. (#569)
+- **The saved password cannot be read from the host.** The host keeps only what it needs to check the password, which cannot be used to connect. See **After updating**. (#519)
+- **The dashes appear by themselves** in a device ID and an access code while you type, on Android too. (#772)
+
+### Connections
+
+- **Internet connections over IPv6**, next to IPv4, directly between the two computers as before. A typed IPv6 address connects over IPv6. By device ID, viewers try both when the connection service gives an IPv6 address; until it does, IPv4 works as before. Wrong codes from strangers on IPv6 are counted for their whole network. Not tried between two real IPv6 networks yet. (#127)
+- **What the router is asked for.** Settings, Network says under **Ask the router to open TideDesk's port** that TideDesk asks for one port, for a limited time, closed again when TideDesk quits. (#225)
+- **A host whose internet address changes is found again sooner**: it tells the connection service at once instead of after about nine seconds. (#517)
+
+### Security
+
+- **The QUIC library updated.** TideDesk now uses quinn-proto 0.11.19 and quinn-udp 0.5.16, which fix RUSTSEC-2026-0523, RUSTSEC-2026-0524 (a prepared packet could stop a viewer or make it ask for a great deal of memory) and RUSTSEC-2026-0538. (#656)
+- **Linux: the D-Bus library updated.** TideDesk now uses zbus 5.19.3 and zvariant 5.15.2, which fix RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741 (another program on the same computer could cut TideDesk off from the desktop or make it use a great deal of memory) and RUSTSEC-2026-0752. (#895)
+- **The Linux tray ends sharing as the window does.** **Disconnect**, **Quit** and **Accept new connections** there now also end the access code a viewer used, so it cannot come straight back. (#735)
+
+### Picture and sound
+
+- **Profile**, in Viewer Settings and on Android: **Office** (as it comes: the host's bitrate, up to 30 pictures a second), **Gaming** (less delay, up to 60 where the host allows), **Slow connection** (half the host's bitrate) and **Battery saver** (the graphics card only; the viewer is told once where there is none). A viewer never raises what the host has set. The host's quality settings have a reset button. With an older release on the host, a profile turns Game Boost on or off only. (#46)
+- **Picture size**, in Viewer Settings: the host's own size (as it comes), the size of the viewer's window, or half. The host makes the picture smaller before sending it, never under 360 pixels. A Linux host on Wayland with display scaling sends its full size. Needs this release on both computers. How much traffic it saves has not been measured. (part of #48)
+- **Sharper enlargement** is in Viewer Settings and has no effect yet; the page says so. (part of #48)
+- **A rotated monitor is shown the right way up**, and the pointer lands where the viewer sees it. Windows hosts. (#550)
+- **The pointer follows a resolution or rotation change** made during a session. Windows hosts and Linux hosts on X11. (#558)
+- **Linux host: no sound lost under load.** (#393)
+- **Linux: sound with newer sound servers** that refused TideDesk on a new account or in a container. (#738)
+- **A resolution or bitrate change the graphics card refuses** no longer ends or slows the picture: the host goes on as it was and tries again. (#851)
+- **Linux host on Wayland:** where the desktop reports the pointer's position, moving the mouse at the host takes the pointer back and the viewer shows its amber arrow, as on Windows; and with monitors at different scales the viewer's wheel is no longer refused now and then. The desktop's agreement is remembered only when it allowed control, so one given for watching only is asked again. Clicks are no longer refused while the desktop reports no place for the pointer. (#592, #610, #737, #880, #885)
+
+### Linux viewer
+
+- **On Wayland, the host's pointer follows the viewer's mouse** without a click first. (#634)
+- **On Wayland, the viewer types in the keyboard layout in use**, such as the second of two, with no stray character before the first text. (#273, #605)
+- **Connecting again to a computer with an open session brings that session forward** on Wayland too. (#378)
+
+### Android viewer
+
+The Android viewer is not among the downloads here.
+
+- **The Keyboard button works at the first tap** on Android 11 and 12; a second tap closes the keyboard. (#555)
+- **Also on Android:** the host's monitors in the session menu, **Profile** with Gaming (it replaces "Smoother video"), IPv6, and the new way of proving the access code.
+- **The connect screen says why a session ended.** (#694, #713)
+
+### Reliability
+
+- **A Windows host with an AMD graphics card no longer holds on to a few system handles after each session.** (#606)
+- **The third-party notices in every download name every library the build uses.** (#622)
+
+### Agent control (experimental)
+
+- **A compatible AI agent can work on a desktop** through TideDesk: this computer with `tidedesk mcp --local`, or a host through the viewer with `tidedesk mcp --remote`, within what the host allows. It sees one display, and can click, drag, send shortcuts and write text in supported fields. Its control window ends it at any time. Local control acts as you on your own desktop, so start it only for an agent you would let use your computer. Tested on Linux with X11; on an unlocked Windows desktop, clicks, keys and text fields have not been tested yet. [Agent control](https://github.com/cristiangirlea/tidedesk/blob/v@VERSION@/docs/agent-control.md) (#719)
+
+### Installing and updating
+
+- **A setup program** beside the ZIP: it installs for you only, adds a Start menu entry and an uninstaller, and updates the copy it installed. Uninstalling keeps your settings. Unsigned, as the ZIP is. (#368)
+- **The Microsoft Store version offers its updates** in the window and the tray, and installs one only when you press **Update now**, never during a session. **Leave it to the Store** turns this off. Not tried yet with a real Store update. (#45)
+
+## Introduced in v0.1.0-alpha.18
 
 ### Protocol v7, and still connects to alpha.16 and alpha.17
 
-- **This release speaks protocol v7 and still connects to v6.** Host and viewer now speak a range of protocol versions and agree on the older of the two sides' newest. This release's range is v6 to v7, so it reaches v0.1.0-alpha.16 and v0.1.0-alpha.17 at v6; there, a folder goes one file at a time, as before (see **Files**). Two computers on different releases have not been tried together yet, so update both together, as before. Releases from v0.1.0-alpha.15 back use an older protocol and are still told which computer to update. (#459, #362)
+- **v0.1.0-alpha.18 moved to protocol v7 and still connects to v6.** Host and viewer now speak a range of protocol versions and agree on the older of the two sides' newest. This release's range is v6 to v7, so it reaches v0.1.0-alpha.16 and v0.1.0-alpha.17 at v6; there, a folder goes one file at a time, as before (see **Files**). Two computers on different releases have not been tried together yet, so update both together, as before. Releases from v0.1.0-alpha.15 back use an older protocol and are still told which computer to update. (#459, #362)
 
 ### Licence
 
@@ -240,11 +353,20 @@ Linux: tidedesk_@VERSION@_amd64.deb for Debian 12 and Ubuntu 22.04 or later (`su
 
 ## Known issues
 
+- On a Windows viewer connected to an Ubuntu Wayland host, the session window can show multiple cursor indicators trailing one another during movement. The Ubuntu display itself shows a single cursor.
+
 - Automation tools that mark every key as an extended one (Python's `uiautomation`) send some letters with Ctrl or Alt as media keys: Ctrl+Alt+C turns the host's volume down. (#66)
-- A password or a trust needs the host on v0.1.0-alpha.10 or later; a code works with every host from v0.1.0-alpha.3 on.
+- This release connects to hosts on v0.1.0-alpha.16 or later. An access code for an older host this viewer has not checked before needs the host updated first.
+- The setup program installs into your own user folder, so Windows' administrator prompt does not guard the settings there. To have it, put tidedesk.exe from the ZIP in a folder such as Program Files.
 - Ctrl+Alt+T does not bring an open chat window to the front.
 - The Android viewer is experimental: it types only what a US keyboard can, and signs in with the access code only. An Android viewer needs a build from v0.1.0-alpha.16 or later: earlier ones speak an older protocol, and the host says "protocol mismatch". Its settings can be changed only between sessions. Back ends the session. Leaving it for another app pauses it for up to three minutes when its notification can show; otherwise it ends at once.
-- A Solo licence key activates on this release and later. Earlier releases take only a licence text under About.
+- A Solo licence key activates on v0.1.0-alpha.14 and later. Earlier releases take only a licence text under About.
+- A saved password set before this release must be set again once (see **After updating**).
+- **Sharper enlargement** in Viewer Settings has no effect yet.
+- On a Linux host with Wayland, a full-screen program drawn by the graphics card can freeze the viewer's picture until it leaves full screen (seen on GNOME). In a maximized window it is fine.
+- Reconnecting by itself, files that continue, and pasted files are new. They pass their automated tests; not every path has been tried between two computers.
+- Several sessions as tabs are new: taking a session out into its own window and putting it back have not been tried on screen with two computers.
+- On company computers, the time of a session whose tab is hidden still counts towards the month's hours.
 - Protected settings have not been tried in the Microsoft Store version. Some ways to keep access still bypass them, such as an older TideDesk copy on the same computer.
 - The microphone uses the viewer's default microphone and the host's default speakers; neither can be chosen in TideDesk yet. The Android viewer does not send a voice.
 
@@ -252,7 +374,7 @@ Linux: tidedesk_@VERSION@_amd64.deb for Debian 12 and Ubuntu 22.04 or later (`su
 
 A device ID also works on the same local network, even without the internet: the viewer asks its own network too, and the host answers directly. Two computers behind one router also find each other through the host's local addresses, which it gives the connection service sealed with its access code. The host encodes video on the graphics card where it has an H.264 encoder (AMD, Intel or NVIDIA) and falls back to Windows' software encoder by itself.
 
-**Keep host and viewer on the same release.** This build uses protocol v7 and still connects to releases on v6 (v0.1.0-alpha.16 and v0.1.0-alpha.17). Releases before those say which computer to update, or "protocol mismatch". Update both computers together. (#370, #459)
+**Keep host and viewer on the same release.** This build uses protocol v12 and still connects to releases on v7 (v0.1.0-alpha.18) and v6 (v0.1.0-alpha.16 and v0.1.0-alpha.17). To a host on one of those that it has not checked before (by an earlier connection, its device ID or its fingerprint), a viewer on this build does not prove an access code and asks for TideDesk to be updated there. Releases before those say which computer to update, or "protocol mismatch". Update both computers together. (#370, #459, #218)
 
 Experimental direct internet connections, computer to computer, with no relay. The host shows its internet address, learned from public STUN servers (can be turned off in Host Settings, Internet). In the viewer, tick "Over the internet", connect to that address, and give the viewer's address to the person at the host, who types it under "Viewer on another network" and presses Open. Both computers then open a path through their routers and the session runs directly between them. Behind a symmetric NAT (common on mobile data) on one side, TideDesk guesses the next ports and usually gets through; with one on both sides, let the host's router open its port (Settings, Network) or use a VPN. Hosts whose router opened the port, or with a forwarded port, connect without the manual step.
 
@@ -272,9 +394,9 @@ The viewer remembers each host's window location and monitor. Sessions start at 
 
 No Microsoft Visual C++ Redistributable is needed, and third-party license notices are in the licenses folder.
 
-Alpha validation: automated checks pass; live multi-monitor and two-computer verification is still pending.
+Alpha validation: automated checks pass; not every feature has been tried on two computers, or on several real monitors.
 
-Windows to Windows, one viewer at a time. Allow the host through Windows Firewall on private networks.
+One viewer at a time. On Windows, allow the host through Windows Firewall on private networks.
 
 [Code signing policy](https://github.com/cristiangirlea/tidedesk/blob/v@VERSION@/docs/code-signing-policy.md) and [terms of use](https://github.com/cristiangirlea/tidedesk/blob/v@VERSION@/docs/terms-of-use.md), which a new installation asks to accept before it shares anything.
 
